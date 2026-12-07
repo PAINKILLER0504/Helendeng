@@ -244,6 +244,129 @@
   padding: clamp(26px, 3.6vw, 56px);
 }
 
+/* ---------- 部分作品弹窗 ---------- */
+.work-modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  padding: 0;
+}
+
+.work-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: var(--ink);
+  cursor: pointer;
+}
+
+.work-modal-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: auto;
+  max-height: 100svh;
+  background: var(--surface);
+}
+
+/* 打开时用脚本把焦点放到面板上，不是可交互元素，不画焦点环 */
+.work-modal-panel:focus {
+  outline: none;
+}
+
+.work-modal-head {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: clamp(16px, 2vw, 24px) clamp(16px, 2.4vw, 32px);
+  border-bottom: 2px solid var(--rule);
+}
+
+.work-modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: clamp(16px, 2.4vw, 32px);
+}
+
+/* 作品切换：两个扁平按钮，选中即反色 */
+.work-tabs {
+  flex: none;
+  display: flex;
+  overflow-x: auto;
+  border-bottom: 2px solid var(--rule);
+}
+.work-tab {
+  padding: 12px clamp(12px, 1.6vw, 20px);
+  border-right: 2px solid var(--rule);
+  background: var(--surface);
+  color: var(--text-muted);
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+.work-tab:hover {
+  color: var(--text);
+}
+.work-tab[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.work-tab[aria-pressed='true']:hover {
+  color: var(--paper);
+}
+
+.work-gallery {
+  display: grid;
+  gap: var(--grid-gap);
+  margin-top: 16px;
+}
+.work-gallery figure {
+  margin: 0;
+  border: 2px solid var(--rule);
+  background: var(--surface);
+}
+.work-gallery figcaption {
+  padding: 6px 10px;
+  border-bottom: 2px solid var(--rule);
+  color: var(--text-muted);
+}
+.work-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 对照：宽屏左右并排，窄屏上下堆叠；中间 2px 缝隙由容器底色形成黑线 */
+.compare-body {
+  display: grid;
+  gap: 2px;
+  background: var(--ink);
+}
+
+@media (min-width: 768px) {
+  .work-modal {
+    padding: clamp(16px, 2.2vw, 40px);
+  }
+  .work-modal-panel {
+    max-width: 1180px;
+    max-height: calc(100svh - 2 * clamp(16px, 2.2vw, 40px));
+    border: var(--line-frame) solid var(--rule);
+  }
+}
+
+@media (min-width: 1024px) {
+  .compare-body {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 /* ---------- 首屏的钟（原稿色块与黑线的尺寸原样保留，只裁掉了画布空边） ---------- */
 .hero-clock {
   display: block;

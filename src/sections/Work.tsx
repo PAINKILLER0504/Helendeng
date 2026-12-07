@@ -1,8 +1,10 @@
+import { useState } from 'react'
 import { Reveal } from '../components/Reveal'
+import { WorkShowcase } from '../components/WorkShowcase'
 import { site } from '../content/site'
 import { works } from '../content/works'
 
-function WorkEmpty() {
+function WorkEmpty({ onOpen }: { onOpen: () => void }) {
   return (
     <div className="work-plate">
       <div className="work-copy">
@@ -15,9 +17,14 @@ function WorkEmpty() {
           </p>
         </div>
 
-        <a className="btn w-fit" href={`mailto:${site.email}?subject=请发送作品集`}>
-          邮件索取作品集 →
-        </a>
+        <div className="flex flex-wrap gap-3">
+          <button type="button" className="btn" data-showcase onClick={onOpen}>
+            查看部分作品 →
+          </button>
+          <a className="btn-ghost" href={`mailto:${site.email}?subject=请发送作品集`}>
+            邮件索取作品集
+          </a>
+        </div>
       </div>
 
       <div className="work-fig">
@@ -57,6 +64,8 @@ function WorkGrid() {
 }
 
 export function Work() {
+  const [showcaseOpen, setShowcaseOpen] = useState(false)
+
   return (
     <section id="work" aria-labelledby="work-title" className="shell py-section">
       <header className="mb-8 flex items-end justify-between gap-6 border-b-hair border-rule pb-4">
@@ -69,7 +78,11 @@ export function Work() {
         <span className="label mb-4 hidden text-muted sm:block">SELECTED / 2024—2026</span>
       </header>
 
-      <Reveal>{works.length === 0 ? <WorkEmpty /> : <WorkGrid />}</Reveal>
+      <Reveal>
+        {works.length === 0 ? <WorkEmpty onOpen={() => setShowcaseOpen(true)} /> : <WorkGrid />}
+      </Reveal>
+
+      <WorkShowcase open={showcaseOpen} onClose={() => setShowcaseOpen(false)} />
     </section>
   )
 }
