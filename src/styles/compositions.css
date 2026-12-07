@@ -1,0 +1,325 @@
+/* ============================================================
+   蒙德里安构图
+   复杂版式只在这里定义：网格线由「容器底色 + gap」产生，
+   所以任何屏幕宽度下，线与线都永远对齐。
+   ============================================================ */
+
+/* ---------- 首屏 ---------- */
+.hero-grid {
+  display: grid;
+  gap: var(--grid-gap);
+  padding: var(--grid-gap);
+  background: var(--ink);
+  min-height: calc(100svh - var(--header-h));
+  max-width: var(--content-max);
+  margin-inline: auto;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 72px 72px auto auto;
+  grid-template-areas:
+    'name'
+    'red'
+    'yellow'
+    'meta'
+    'strip';
+}
+
+.cell-name,
+.cell-meta,
+.cell-blank,
+.cell-strip {
+  background: var(--surface);
+  min-width: 0;
+}
+
+.cell-name {
+  grid-area: name;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: clamp(20px, 3vw, 44px);
+}
+
+.cell-red {
+  grid-area: red;
+  background: var(--accent);
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(14px, 1.6vw, 22px);
+}
+
+.cell-yellow {
+  grid-area: yellow;
+  background: var(--highlight);
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(14px, 1.6vw, 22px);
+}
+
+.cell-meta {
+  grid-area: meta;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: clamp(20px, 3vw, 44px);
+}
+
+.cell-blank {
+  grid-area: blank;
+  display: none;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: clamp(14px, 1.6vw, 22px);
+}
+
+.cell-strip {
+  grid-area: strip;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px clamp(20px, 3vw, 44px);
+}
+
+.cell-spine {
+  grid-area: spine;
+  display: none;
+  background: var(--accent-alt);
+  color: var(--surface);
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+}
+
+@media (min-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1.18fr 0.52fr 0.95fr 3.25rem;
+    grid-template-rows: 1.04fr 0.62fr 0.9fr 0.28fr;
+    grid-template-areas:
+      'name red meta spine'
+      'name yellow meta spine'
+      'name blank meta spine'
+      'strip strip strip spine';
+  }
+  .cell-blank {
+    display: flex;
+  }
+  .cell-spine {
+    display: flex;
+  }
+}
+
+/* ---------- 色块构成（作品位 / 关于） ---------- */
+.art-figure {
+  display: grid;
+  gap: var(--grid-gap);
+  padding: var(--grid-gap);
+  background: var(--ink);
+  aspect-ratio: 4 / 3;
+}
+
+.art-a {
+  grid-template-columns: 1.2fr 0.55fr 0.55fr;
+  grid-template-rows: 1fr 1fr;
+}
+.art-a > :nth-child(1) {
+  grid-area: 1 / 1 / 3 / 2;
+  background: var(--accent);
+}
+.art-a > :nth-child(2) {
+  grid-area: 1 / 2 / 2 / 4;
+  background: var(--surface);
+}
+.art-a > :nth-child(3) {
+  grid-area: 2 / 2 / 3 / 3;
+  background: var(--highlight);
+}
+.art-a > :nth-child(4) {
+  grid-area: 2 / 3 / 3 / 4;
+  background: var(--accent-alt);
+}
+
+.art-b {
+  grid-template-columns: 1.1fr 0.6fr 0.9fr;
+  grid-template-rows: 0.8fr 1.1fr 0.6fr;
+}
+.art-b > :nth-child(1) {
+  grid-area: 1 / 1 / 2 / 2;
+  background: var(--highlight);
+}
+.art-b > :nth-child(2) {
+  grid-area: 1 / 2 / 2 / 4;
+  background: var(--surface);
+}
+.art-b > :nth-child(3) {
+  grid-area: 2 / 1 / 3 / 2;
+  background: var(--accent-alt);
+}
+/* 第 5 格留给容器底色：一块纯黑，构成里的重音 */
+.art-b > :nth-child(4) {
+  grid-area: 2 / 3 / 3 / 4;
+  background: var(--surface);
+}
+.art-b > :nth-child(5) {
+  grid-area: 3 / 1 / 4 / 4;
+  background: var(--accent);
+}
+
+/* ---------- 关于：两只色块 + 文字 ---------- */
+.about-grid {
+  display: grid;
+  gap: var(--grid-gap);
+  background: var(--ink);
+  padding: var(--grid-gap);
+  grid-template-columns: 1fr;
+}
+.about-grid > * {
+  background: var(--surface);
+}
+
+@media (min-width: 1024px) {
+  .about-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-areas: 'copy art';
+  }
+  .about-copy {
+    grid-area: copy;
+  }
+  .about-art {
+    grid-area: art;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--grid-gap);
+    padding: clamp(16px, 2vw, 28px);
+  }
+  /* 关于区的色块撑满整列，不留空洞 */
+  .about-art .art-figure {
+    flex: 1;
+    aspect-ratio: auto;
+  }
+}
+
+.about-copy {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 3vw, 44px);
+  padding: clamp(24px, 3.4vw, 52px);
+}
+
+/* ---------- 作品位 ---------- */
+.work-plate {
+  display: grid;
+  grid-template-columns: 1fr;
+  border: var(--line-frame) solid var(--rule);
+  background: var(--surface);
+}
+
+@media (min-width: 1024px) {
+  .work-plate {
+    grid-template-columns: 1.25fr 0.75fr;
+    grid-template-areas: 'copy fig';
+  }
+  .work-copy {
+    grid-area: copy;
+  }
+  .work-fig {
+    grid-area: fig;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(16px, 2vw, 28px);
+    border-left: var(--line-frame) solid var(--rule);
+  }
+}
+
+.work-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(36px, 4vw, 56px);
+  padding: clamp(26px, 3.6vw, 56px);
+}
+
+/* ---------- 首屏的钟（原稿色块与黑线的尺寸原样保留，只裁掉了画布空边） ---------- */
+.hero-clock {
+  display: block;
+  width: min(100%, 300px);
+  height: auto;
+  margin-inline: auto;
+}
+
+@media (min-width: 1024px) {
+  /* 用视口算高度，不依赖父级的百分比：短屏也不会撑出格子 */
+  .hero-clock {
+    width: auto;
+    height: min(56svh, 560px);
+  }
+}
+
+/* ---------- 工具站：两列表格，靠 2px 黑线分隔 ---------- */
+.tools-grid {
+  display: grid;
+  border-top: 2px solid var(--rule);
+  border-left: 2px solid var(--rule);
+}
+.tools-grid > li {
+  min-width: 0;
+  border-right: 2px solid var(--rule);
+  border-bottom: 2px solid var(--rule);
+}
+
+.tools-cell {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  height: 100%;
+  padding: clamp(16px, 1.6vw, 24px);
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+.tools-cell:hover,
+.tools-cell:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+@media (min-width: 640px) {
+  .tools-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* 首屏标题的遮罩行：下移 0.1em 避免字身被裁 */
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+/* ---------- 联系：右侧红色竖带，与首屏的蓝色脊线呼应 ---------- */
+.contact {
+  position: relative;
+}
+.contact-spine {
+  display: none;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 3.25rem;
+  background: var(--accent);
+}
+@media (min-width: 1024px) {
+  .contact-spine {
+    display: block;
+  }
+  .contact-inner {
+    padding-right: calc(3.25rem + var(--page-pad));
+  }
+}

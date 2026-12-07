@@ -1,0 +1,49 @@
+/* ============================================================
+   1 原始值 —— 只在换整个风格时动
+   2 语义值 —— 组件只认这一层
+   3 几何 / 节奏 —— 全站唯一来源
+   4 动效 —— 时长、缓动、位移量
+   ============================================================ */
+
+:root {
+  /* 1 · 原始值：蒙德里安三原色 + 纸与墨 */
+  --paper: #f2efe6;
+  --ink: #12100e;
+  --red: #d8261c;
+  --blue: #23459c;
+  --yellow: #f2c230;
+  --grey: #6e6a60;
+
+  /* 2 · 语义值：改配色只改这 9 行 */
+  --surface: var(--paper);
+  --surface-inverse: var(--ink);
+  --text: var(--ink);
+  --text-muted: var(--grey);
+  --accent: var(--red);
+  --accent-alt: var(--blue);
+  --highlight: var(--yellow);
+  --rule: var(--ink);
+  --focus: var(--blue);
+
+  /* 3 · 几何 */
+  --page-pad: clamp(20px, 4vw, 72px);
+  --section-gap: clamp(88px, 10vw, 168px);
+  --grid-gap: clamp(5px, 0.55vw, 8px);
+  --line-frame: clamp(5px, 0.55vw, 8px);
+  --header-h: 56px;
+  --content-max: 1440px;
+
+  /* 4 · 动效 */
+  --dur-fast: 120ms;
+  --dur-base: 240ms;
+  --dur-reveal: 480ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --offset: 24px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 68px;
+  }
+}
